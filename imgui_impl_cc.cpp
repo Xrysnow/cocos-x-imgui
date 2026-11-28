@@ -1,6 +1,6 @@
 #include "imgui_impl_cc.h"
 #include "CCImGuiSdf.h"
-#include "cocos2d.h"
+#include "cocos.h"
 #include "renderer/backend/Backend.h"
 #include "renderer/backend/gfx/DeviceGFX.h"
 #ifdef CC_PLATFORM_PC
@@ -19,7 +19,7 @@
 #endif
 
 #ifdef CC_PLATFORM_PC
-#include "platform/desktop/GLViewImpl-desktop.h"
+#include "platform/desktop/RenderViewImpl-desktop.h"
 #include "platform/desktop/TextInputGLFW.h"
 // GLFW
 #ifdef _WIN32
@@ -191,7 +191,7 @@ public:
 			stop();
 			return;
 		}
-		const auto view = Director::getInstance()->getOpenGLView();
+		const auto view = Director::getInstance()->getRenderView();
 		if (!view)
 		{
 			stop();
@@ -517,8 +517,8 @@ static void AddRendererCommand(const std::function<void()>& f)
 #ifdef CC_PLATFORM_PC
 static GLFWwindow* ImGui_ImplCC_GetWindow()
 {
-	const auto glv = (GLViewImpl*)Director::getInstance()->getOpenGLView();
-	return glv ? glv->getWindow() : nullptr;
+	const auto renderView = (RenderViewImpl*)Director::getInstance()->getRenderView();
+	return renderView ? renderView->getWindow() : nullptr;
 }
 #endif // CC_PLATFORM_PC
 
@@ -1363,31 +1363,31 @@ bool ImGui_ImplCC_Init(bool install_callbacks)
 	ImGui_ImplGlfw_InitPlatformInterface();
 #else
 	/*
-	auto e = cocos2d::EventListenerMouse::create();
-	e->onMouseDown = [](cocos2d::EventMouse* ev)
+	auto e = cc::EventListenerMouse::create();
+	e->onMouseDown = [](cc::EventMouse* ev)
 	{
 		const auto b = (int)ev->getMouseButton();
 		if (0 <= b && b < 5)
 			g_MouseJustPressed[b] = true;
 	};
-	e->onMouseUp = [](cocos2d::EventMouse* ev)
+	e->onMouseUp = [](cc::EventMouse* ev)
 	{
 		const auto b = (int)ev->getMouseButton();
 		if (0 <= b && b < 5)
 			g_MouseJustPressed[b] = false;
 	};
-	e->onMouseMove = [](cocos2d::EventMouse* ev)
+	e->onMouseMove = [](cc::EventMouse* ev)
 	{
 		g_CursorPos.x = ev->getCursorX();
 		g_CursorPos.y = ev->getCursorY();
 	};
-	e->onMouseScroll = [](cocos2d::EventMouse* ev)
+	e->onMouseScroll = [](cc::EventMouse* ev)
 	{
 		auto& _io = ImGui::GetIO();
 		_io.MouseWheelH += (float)ev->getScrollX();
 		_io.MouseWheel += (float)ev->getScrollY();
 	};
-	cocos2d::Director::getInstance()->getEventDispatcher()->addEventListenerWithFixedPriority(e, 1);
+	cc::Director::getInstance()->getEventDispatcher()->addEventListenerWithFixedPriority(e, 1);
 	*/
 	auto e1 = cc::EventListenerTouchOneByOne::create();
 	//e1->setSwallowTouches(true);
@@ -1581,10 +1581,10 @@ static void ImGui_ImplCC_UpdateMousePosAndButtons()
 		if (g_CursorPos.x != -FLT_MAX && g_CursorPos.y != -FLT_MAX)
 		{
 			// convert g_CursorPos
-			const auto glv = cc::Director::getInstance()->getOpenGLView();
-			const auto rect = glv->getViewPortRect();
-			mouse_pos.x = g_CursorPos.x * glv->getScaleX() + rect.origin.x;
-			mouse_pos.y = g_CursorPos.y * glv->getScaleY() + rect.origin.y;
+			const auto renderView = cc::Director::getInstance()->getRenderView();
+			const auto rect = renderView->getViewPortRect();
+			mouse_pos.x = g_CursorPos.x * renderView->getScaleX() + rect.origin.x;
+			mouse_pos.y = g_CursorPos.y * renderView->getScaleY() + rect.origin.y;
 		}
 	}
 	io.AddMousePosEvent(mouse_pos.x, mouse_pos.y);
@@ -1781,9 +1781,9 @@ void ImGui_ImplCC_NewFrame()
 	ImGuiIO& io = ImGui::GetIO();
 
 	// Setup display size (every frame to accommodate for window resizing)
-	const auto* view = Director::getInstance()->getOpenGLView();
+	const auto* view = Director::getInstance()->getRenderView();
 #ifdef CC_PLATFORM_PC
-	const auto* desktopView = static_cast<const GLViewImpl*>(view);
+	const auto* desktopView = static_cast<const RenderViewImpl*>(view);
 	const auto windowSize = desktopView->getRenderWindowSize();
 	const auto framebufferSize = desktopView->getRenderFramebufferSize();
 #else
@@ -1901,7 +1901,7 @@ static void ImGui_ImplGlfw_CreateWindow(ImGuiViewport* viewport)
 		return;
 	data->WindowOwned = true;
 	viewport->PlatformHandle = (void*)data->Window;
-	if (const auto view = Director::getInstance()->getOpenGLView())
+	if (const auto view = Director::getInstance()->getRenderView())
 		TextInputGLFW::attachWindow(view->getTextInputService(), data->Window);
 #if CC_TARGET_PLATFORM == CC_PLATFORM_WIN32
 	viewport->PlatformHandleRaw = glfwGetWin32Window(data->Window);

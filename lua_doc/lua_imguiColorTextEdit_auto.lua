@@ -262,14 +262,14 @@ function ColorTextEdit:redo()
 end
 
 ---@param title string @(const char*)
----@param size vec2_table @(cocos2d::Vec2)
+---@param size vec2_table @(cc::Vec2)
 ---@param border boolean @(bool)
 ---@return nil @(void)
 function ColorTextEdit:render(title, size, border)
 end
 
 ---@param title string @(const char*)
----@param size vec2_table @(cocos2d::Vec2)
+---@param size vec2_table @(cc::Vec2)
 ---@return nil @(void)
 function ColorTextEdit:render(title, size)
 end

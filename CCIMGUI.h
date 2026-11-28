@@ -1,5 +1,5 @@
 #pragma once
-#include "cocos2d.h"
+#include "cocos.h"
 #include "imgui/imgui.h"
 #include "implot/implot.h"
 #include <functional>

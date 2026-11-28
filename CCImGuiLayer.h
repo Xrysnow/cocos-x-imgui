@@ -1,5 +1,5 @@
 #pragma once
-#include "cocos2d.h"
+#include "cocos.h"
 
 class ImGuiLayer : public cc::Layer
 {

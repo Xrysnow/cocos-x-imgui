@@ -75,11 +75,11 @@ target_include_directories(${LIB_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/imgui/misc/cpp
 )
 # Inherit the core's headers and consumer definitions, including DLL imports.
-target_link_libraries(${LIB_NAME} PUBLIC cocos2d)
+target_link_libraries(${LIB_NAME} PUBLIC ${COCOS_CORE_LIB})
 
 if(BUILD_LUA_LIBS)
     target_include_directories(${LIB_NAME} PRIVATE lua-bindings)
-    target_link_libraries(${LIB_NAME} PUBLIC luacocos2d)
+    target_link_libraries(${LIB_NAME} PUBLIC luacocos)
 endif()
 
 if(WINDOWS OR MACOSX OR LINUX)
