@@ -3,6 +3,7 @@
 #include "cocos.h"
 #include "renderer/backend/Backend.h"
 #include "renderer/backend/gfx/DeviceGFX.h"
+#include "renderer/backend/GraphicsInfo.h"
 #ifdef CC_PLATFORM_PC
 #include "gfx/backend/gfx-base/GFXDevice.h"
 #endif
@@ -1271,7 +1272,7 @@ bool ImGui_ImplCC_Init(bool install_callbacks)
 	io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
 	auto& platform_io = ImGui::GetPlatformIO();
 	platform_io.Renderer_TextureMaxWidth = platform_io.Renderer_TextureMaxHeight =
-		Configuration::getInstance()->getMaxTextureSize();
+		backend::getGraphicsCapabilities().maxTextureSize;
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;       // Enable Keyboard Controls
 	//io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;           // Enable Docking
