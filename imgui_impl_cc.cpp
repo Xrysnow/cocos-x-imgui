@@ -1365,34 +1365,34 @@ bool ImGui_ImplCC_Init(bool install_callbacks)
 #else
 	/*
 	auto e = cc::EventListenerMouse::create();
-	e->onMouseDown = [](cc::EventMouse* ev)
+	e->setMouseDownCallback([](cc::EventMouse* ev)
 	{
 		const auto b = (int)ev->getMouseButton();
 		if (0 <= b && b < 5)
 			g_MouseJustPressed[b] = true;
-	};
-	e->onMouseUp = [](cc::EventMouse* ev)
+	});
+	e->setMouseUpCallback([](cc::EventMouse* ev)
 	{
 		const auto b = (int)ev->getMouseButton();
 		if (0 <= b && b < 5)
 			g_MouseJustPressed[b] = false;
-	};
-	e->onMouseMove = [](cc::EventMouse* ev)
+	});
+	e->setMouseMoveCallback([](cc::EventMouse* ev)
 	{
 		g_CursorPos.x = ev->getCursorX();
 		g_CursorPos.y = ev->getCursorY();
-	};
-	e->onMouseScroll = [](cc::EventMouse* ev)
+	});
+	e->setMouseScrollCallback([](cc::EventMouse* ev)
 	{
 		auto& _io = ImGui::GetIO();
 		_io.MouseWheelH += (float)ev->getScrollX();
 		_io.MouseWheel += (float)ev->getScrollY();
-	};
+	});
 	cc::Director::getInstance()->getEventDispatcher()->addEventListenerWithFixedPriority(e, 1);
 	*/
 	auto e1 = cc::EventListenerTouchOneByOne::create();
 	//e1->setSwallowTouches(true);
-	e1->onTouchBegan = [](Touch* touch, Event*)
+	e1->setTouchBeganCallback([](Touch* touch, Event*)
 	{
 		if (g_TouchId != -1) return false;
 		g_TouchId = touch->getID();
@@ -1401,16 +1401,16 @@ bool ImGui_ImplCC_Init(bool install_callbacks)
 		g_CursorPos.y = loc.y;
 		g_MouseJustPressed[0] = true;
 		return true;
-	};
-	e1->onTouchMoved = [](Touch* touch, Event*)
+	});
+	e1->setTouchMovedCallback([](Touch* touch, Event*)
 	{
 		if (g_TouchId != touch->getID()) return;
 		const auto loc = touch->getLocationInView();
 		g_CursorPos.x = loc.x;
 		g_CursorPos.y = loc.y;
 		g_MouseJustPressed[0] = true;
-	};
-	e1->onTouchEnded = [](Touch* touch, Event*)
+	});
+	e1->setTouchEndedCallback([](Touch* touch, Event*)
 	{
 		if (g_TouchId != touch->getID()) return;
 		g_TouchId = -1;
@@ -1418,14 +1418,14 @@ bool ImGui_ImplCC_Init(bool install_callbacks)
 		g_CursorPos.x = loc.x;
 		g_CursorPos.y = loc.y;
 		g_MouseJustPressed[0] = false;
-	};
-	e1->onTouchCancelled = [](Touch* touch, Event*)
+	});
+	e1->setTouchCancelledCallback([](Touch* touch, Event*)
 	{
 		if (g_TouchId != touch->getID()) return;
 		g_TouchId = -1;
 		g_CursorPos = ImVec2(-FLT_MAX, -FLT_MAX);
 		g_MouseJustPressed[0] = false;
-	};
+	});
 	cc::Director::getInstance()->getEventDispatcher()->addEventListenerWithFixedPriority(e1, -1);
 	g_TouchListener = e1;
 
@@ -1433,14 +1433,14 @@ bool ImGui_ImplCC_Init(bool install_callbacks)
 	std::fill(std::begin(g_MobileKeys), std::end(g_MobileKeys), false);
 
 	auto e2 = cc::EventListenerKeyboard::create();
-	e2->onKeyPressed = [](KeyCode k, cc::Event*)
+	e2->setKeyPressedCallback([](KeyCode k, cc::Event*)
 	{
 		ImGui_ImplCC_MobileKey(k, true);
-	};
-	e2->onKeyReleased = [](KeyCode k, cc::Event*)
+	});
+	e2->setKeyReleasedCallback([](KeyCode k, cc::Event*)
 	{
 		ImGui_ImplCC_MobileKey(k, false);
-	};
+	});
 	cc::Director::getInstance()->getEventDispatcher()->addEventListenerWithFixedPriority(e2, 1);
 	g_KeyboardListener = e2;
 #endif // CC_PLATFORM_PC

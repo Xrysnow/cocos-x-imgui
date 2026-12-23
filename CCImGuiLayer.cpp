@@ -23,11 +23,11 @@ bool ImGuiLayer::init()
 	// note: when at the first click to focus the window, this will not take effect
 	auto listener = EventListenerTouchOneByOne::create();
 	listener->setSwallowTouches(true);
-	listener->onTouchBegan = [this](Touch* touch, Event*) -> bool {
+	listener->setTouchBeganCallback([this](Touch* touch, Event*) -> bool {
 		if (!_visible)
 			return false;
 		return ImGui::IsWindowHovered(ImGuiHoveredFlags_AnyWindow);
-	};
+	});
 	getEventDispatcher()->addEventListenerWithSceneGraphPriority(listener, this);
 #endif
 	// add an empty sprite to avoid render problem
